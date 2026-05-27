@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 🌻</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#b57edc,#d8b4ff,#c084fc);
+    min-height:100vh;
+    position:relative;
+}
+
+/* SPARKLES */
+
+.sparkle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 4s infinite ease-in-out;
+    z-index:0;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:0.2;
+        transform:scale(0.5);
+    }
+    50%{
+        opacity:1;
+        transform:scale(2);
+    }
+}
+
+/* MAIN SECTION */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* BIG SUNFLOWER */
+
+.flower{
+    font-size:220px;
+    cursor:pointer;
+    animation:float 3s ease-in-out infinite;
+    transition:0.4s;
+    filter:drop-shadow(0 0 25px gold);
+}
+
+.flower:hover{
+    transform:scale(1.08);
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* BUTTON */
+
+.love-btn{
+    margin-top:25px;
+    padding:16px 40px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:black;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    display:none;
+    box-shadow:0 0 25px rgba(255,255,255,0.6);
+    transition:0.4s;
+}
+
+.love-btn:hover{
+    transform:scale(1.07);
+}
+
+/* MESSAGE */
+
+.message-box{
+    width:85%;
+    max-width:850px;
+    margin:40px auto;
+    padding:35px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    color:black;
+    font-size:21px;
+    line-height:2;
+    display:none;
+    animation:fadeIn 1s ease;
+    box-shadow:0 0 35px rgba(255,255,255,0.4);
+    position:relative;
+    z-index:2;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.emoji{
+    font-size:40px;
+    margin-top:20px;
+}
+
+/* SECOND SECTION */
+
+.options{
+    margin-top:120px;
+    display:none;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    padding-bottom:100px;
+    animation:fadeIn 1.5s ease;
+}
+
+.option-btn{
+    padding:18px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    font-weight:bold;
+    background:white;
+    color:black;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+.option-btn:hover{
+    transform:scale(1.08);
+}
+
+/* MEMORIES PAGE */
+
+.memories-page{
+    display:none;
+    padding:50px 20px;
+    min-height:100vh;
+}
+
+.title{
+    text-align:center;
+    color:white;
+    font-size:50px;
+    margin-bottom:40px;
+    text-shadow:0 0 15px white;
+}
+
+.collage{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.collage img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+.collage img:hover{
+    transform:scale(1.05);
+}
+
+/* KISS PAGE */
+
+.kiss-page{
+    display:none;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+.kiss{
+    position:absolute;
+    font-size:35px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.kiss-title{
+    position:absolute;
+    top:40px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:50px;
+    z-index:5;
+    text-shadow:0 0 15px white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SPARKLES -->
+
+<script>
+for(let i=0;i<80;i++){
+    let sparkle=document.createElement("div");
+    sparkle.className="sparkle";
+    sparkle.style.top=Math.random()*100+"%";
+    sparkle.style.left=Math.random()*100+"%";
+    sparkle.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(sparkle);
+}
+</script>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="flower" onclick="showButton()">🌻</div>
+
+    <button class="love-btn" id="loveBtn" onclick="showMessage()">
+        My Love For You 💜
+    </button>
+
+    <div class="message-box" id="messageBox">
+
+        You are the softest chapter my heart has ever written. 
+        In a world full of temporary things, your love feels eternal — calm, warm, and endlessly beautiful. 
+        Every time I think about you, it feels like my soul blooms quietly like a sunflower under sunlight. 
+        Your presence turns ordinary moments into magical memories, and your smile carries a peace that no words can ever fully explain. 
+        
+        Loving you feels effortless, natural, and deeply real. 
+        You are the reason behind my random smiles, my happiest thoughts, and the comfort I search for after every difficult day. 
+        No matter how far life goes or how much time changes things around us, one thing will always remain constant — my heart choosing you, again and again. 
+        
+        If I could wrap all my feelings into one thing, it would be a sky full of sparkles, warmth, flowers, soft music, and endless hugs made only for you. 
+        You are not just someone special to me... you are my favourite feeling in this entire universe. 
+
+        <div class="emoji">🫂💞🫂</div>
+
+    </div>
+
+</section>
+
+<!-- OPTIONS -->
+
+<div class="options" id="options">
+
+    <button class="option-btn" onclick="openMemories()">
+        Our Memories 📸
+    </button>
+
+    <button class="option-btn" onclick="openKisses()">
+        Virtual Kisses 💋
+    </button>
+
+</div>
+
+<!-- MEMORIES PAGE -->
+
+<div class="memories-page" id="memoriesPage">
+
+    <div class="title">Our Beautiful Memories ✨</div>
+
+    <div class="collage">
+
+        <!-- Romantic Couple Images -->
+
+<!-- REPLACE YOUR OLD COLLAGE SECTION WITH THIS -->
+
+<div class="memories-page" id="memoriesPage">
+
+    <div class="title">Our Beautiful Memories ✨</div>
+
+    <div class="collage">
+
+        <img src="Image1.jpg">
+        <img src="Image2.jpg">
+        <img src= "Image3.jpg">
+        <img src="Image4.jpg">
+        <img src="Image5.jpg">
+        <img src="Image6.jpg">
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- KISS PAGE -->
+
+<div class="kiss-page" id="kissPage">
+
+    <div class="kiss-title">
+        Infinite Kisses For You 💋
+    </div>
+
+</div>
+
+<script>
+
+function showButton(){
+    document.getElementById("loveBtn").style.display="block";
+}
+
+function showMessage(){
+    document.getElementById("messageBox").style.display="block";
+    document.getElementById("options").style.display="flex";
+
+    document.getElementById("messageBox").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function openMemories(){
+
+    document.getElementById("memoriesPage").style.display="block";
+
+    document.getElementById("memoriesPage").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function openKisses(){
+
+    document.getElementById("kissPage").style.display="block";
+
+    document.getElementById("kissPage").scrollIntoView({
+        behavior:"smooth"
+    });
+
+    for(let i=0;i<120;i++){
+
+        let kiss=document.createElement("div");
+
+        kiss.className="kiss";
+        kiss.innerHTML="💋";
+
+        kiss.style.left=Math.random()*100+"%";
+
+        kiss.style.animationDuration=
+        (Math.random()*4+3)+"s";
+
+        kiss.style.fontSize=
+        (Math.random()*30+25)+"px";
+
+        kiss.style.animationDelay=
+        Math.random()*5+"s";
+
+        document.getElementById("kissPage").appendChild(kiss);
+    }
+}
+
+</script>
+
+</body>
+</html>
